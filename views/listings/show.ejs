@@ -1,0 +1,131 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3 class="mb-3">Listing Details:</h3>
+    
+    <!-- Listing Details Card -->
+    <section class="card mb-4" style="max-width: 100%">
+      <img 
+        src="<%= typeof listing.image === 'string' ? listing.image : (listing.image && listing.image.url ? listing.image.url : 'https://unsplash.com') %>" 
+        class="card-img-top show-img" 
+        alt="listing_image"
+      >
+      <div class="card-body">
+        <h4 class="card-title fw-bold text-dark mb-2"><%= listing.title %></h4>
+        <p class="card-text text-muted mb-3">
+          Owned by <i><%= listing.owner ? listing.owner.username : "Unknown" %></i>
+        </p>
+        <p class="card-text"><%= listing.description %></p>
+        <ul class="list-group list-group-flush px-0 mb-3">
+
+          <!-- Price and Country combined in one line using Flexbox -->
+          <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+            <span class="text-dark fw-semibold">
+              Price: <span class="text-primary">₹ <%= listing.price.toLocaleString("en-IN") %> / night</span>
+            </span>
+            <span class="text-dark fw-semibold">
+              Country: <span class="text-secondary"><%= listing.country %></span>
+            </span>
+          </li>
+
+          <li class="list-group-item px-0">
+            Location: <span class="text-secondary"><%= listing.location %></span>
+          </li>
+          <li class="list-group-item px-0">
+            Category: <span class="badge bg-info text-dark"><%= listing.category %></span>
+          </li>
+        </ul>
+
+        <!-- Action Buttons: Sirf Listing Owner ko dikhenge -->
+        <% if (currUser && listing.owner && currUser._id.equals(listing.owner._id)) { %>
+          <div class="d-flex gap-3 align-items-center">
+            <a href="/listings/<%= listing._id %>/edit" class="btn-solid theme-primary text-decoration-none px-4 text-center">
+              Edit Listing
+            </a>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="m-0">
+              <button class="btn btn-danger add-btn px-4">Delete This Listing</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- ================= LEAVE A REVIEW SECTION ================= -->
+    <hr class="my-4" />
+    <div class="mb-3">
+      <% if (currUser) { %>
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+          
+          <!-- Rating Range Bar -->
+          <div class="mb-3 mt-3">
+            <label for="rating" class="form-label">Rating</label>
+            <input 
+              type="range" 
+              min="1" 
+              max="5" 
+              id="rating" 
+              name="review[rating]" 
+              class="form-range" 
+            />
+          </div>
+
+          <!-- Comments Box -->
+          <div class="mb-3 mt-3">
+            <label for="comment" class="form-label">Comments</label>
+            <textarea 
+              name="review[comment]" 
+              id="comment" 
+              cols="30" 
+              rows="5" 
+              required 
+              class="form-control"
+              placeholder="Write your review here..."
+            ></textarea>
+            <div class="invalid-feedback">Please add some comments for review!</div>
+          </div>
+
+          <button type="submit" class="btn btn-outline-dark">Submit</button>
+        </form>
+        <hr class="my-4" />
+      <% } %>
+
+      <!-- ================= ALL REVIEWS SECTION ================= -->
+      <% if (listing.reviews.length > 0) { %>
+        <p><b>All Reviews</b></p>
+        <div class="row">
+          <% for (review of listing.reviews) { %>
+            <div class="card col-5 ms-3 mb-3">
+              <div class="card-body">
+                <h5 class="card-title">@<%= review.author ? review.author.username : "Anonymous" %></h5>
+                <p class="card-text"><%= review.comment %></p>
+                <p class="card-text"><%= review.rating %> Stars</p>
+                
+                <!-- Delete Button: Sirf Review Author ko dikhega -->
+                <% if (currUser && review.author && currUser._id.equals(review.author._id)) { %>
+                  <form class="mb-3" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                    <button class="btn btn-sm btn-dark">Delete</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          <% } %>
+        </div>
+        <hr class="my-4" />
+      <% } %>
+    </div>
+
+    <!-- ================= INTERACTIVE MAP SECTION ================= -->
+    <div class="mb-4">
+      <h3>Where you'll be</h3>
+      <div id="map" style="height: 400px; width: 100%; border-radius: 10px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const listingData = <%- JSON.stringify(listing) %>;
+</script>
+<script src="/js/map.js"></script>

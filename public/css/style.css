@@ -1,0 +1,93 @@
+body {
+   
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    flex: 1; /* Footer ko bottom par push karne ke liye */
+}
+.listing-link {
+    text-decoration: none;
+    color: inherit !important;
+    display: block; /* Card flex context ko perfectly line wrap par lane ke liye */
+}
+.listing-link:hover {
+    color: inherit !important;
+    text-decoration: none;
+}
+
+.navbar {
+    height: 5rem;
+}
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem; 
+}
+.nav-link {
+    color: #222222 !important;
+}
+
+/* Cards Alignment Fixes */
+.card {
+    border: none !important;
+    margin-bottom: 2rem;
+    background-color: transparent !important;
+}
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body {
+    padding: 0.5rem 0 !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+/* Footer Fixes */
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+    margin: 0 0.5rem; 
+}
+.f-info-links a:hover {
+    text-decoration: underline;
+    color: white;
+}
+.f-info-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.f-info-socials, .f-info-brand {
+    width: 100%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.f-info-socials i {
+    margin: 0 0.5rem; 
+    font-size: 1.2rem;
+}
+.f-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column; 
+    height: auto; 
+    padding: 1.5rem 0; 
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem; 
+}
+.add-btn{
+    background-color:rgb(255, 0, 0) !important;
+
+}
+.show-img{
+    height:30vh;
+}
